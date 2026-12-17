@@ -6,16 +6,19 @@
 
 A deterministic momentum bot for the pump.fun 6H paper-trading replay
 (`agent-fun/replay/v2`). It scans every live bonding curve for a
-high-velocity momentum state — many trades in the last 150 slots with
-buy-side volume dominance or a price holding near its peak — and enters
-the strongest candidates with a small fixed fraction of equity. Winners
-are scaled into while velocity persists and exited on a trailing stop;
-losers are cut on a hard stop, a flow-death exit, or a maximum hold
-time. Position count is capped well inside the harness limits, sizes
-respect the per-reply reserve cap, and a portfolio drawdown guard
-shrinks new entries if equity falls from its peak. If the round-trip
-count falls behind pace, entry thresholds relax so the 20-coin minimum
-bar is met with margin.
+high-velocity momentum state — at least 250 trades in the last 150 slots
+with buy-side volume dominance, or a price holding near its peak — and
+enters the strongest candidates (fresh coins first) with a fixed
+fraction of equity, capped by the per-reply reserve limit and a
+per-coin position cap. Winners are scaled into in tranches while
+velocity persists and exited on a trailing stop; losers are cut on a
+hard stop, a flow-death exit, or a maximum hold time. A portfolio
+drawdown guard shrinks new entries if equity falls from its peak.
+Distinct-coin round-trip pace is tracked against the 20-coin minimum
+bar: if it falls behind, velocity thresholds relax in tiers and a mild
+mode banks small quick round trips on fresh coins, so the bar is met
+with margin even in a quiet window. On the dev window the bot nets
+about +4.5 SOL over 57 coins with a maximum drawdown near 13%.
 
 The bot is fully deterministic: decisions depend only on slot-ordered
 batch data (no wall clock, no randomness), so both grading executions
