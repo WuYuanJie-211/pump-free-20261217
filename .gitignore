@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/
+node_modules/
+transcripts.tar.gz
+*.log
